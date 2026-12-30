@@ -1,6 +1,41 @@
 # VyaparSetu
 
-A MERN application for seed and crop-care shops. The owner workspace covers customers and udhaar, staff attendance and salary, products, suppliers, seasons, supplier receipts, manual stock observations, and reports. A separate demo account is routed to a separate API and database so it can be shown without exposing the shop database.
+A MERN application for seed and crop-care shops, motivated by the practical needs of small agricultural retail businesses: tracking customer credit (udhaar), staff attendance and salary, products, suppliers, seasons, receipts, stock observations and reporting.
+
+## Business problem
+
+Retail operations often span several separate manual records. VyaparSetu brings those workflows together into one owner dashboard while maintaining a separate demonstration environment so the live shop database is not exposed.
+
+## Core workflows
+
+| Area | What it supports |
+| --- | --- |
+| Customers | Customer accounts and credit transactions |
+| Staff | Attendance, salary cycles, advances, goods deductions and settlements |
+| Suppliers | Supplier records and receipts |
+| Inventory | Product catalog and manual stock observations |
+| Seasons | Season-specific operations and attention signals |
+| Reporting | Operational reports and money-flow views |
+| OCR | Browser-based receipt OCR, with receipt details reviewed before use |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[React / Vite frontend] -->|Owner login| B[Express main API]
+    A -->|Demo login| C[Express demo API]
+    B --> D[(Main MongoDB)]
+    C --> E[(Demo MongoDB)]
+    A --> F[Browser receipt OCR]
+```
+
+The backend organizes requests into routes, controllers, services and Mongoose models. A shared application frontend connects to distinct backend endpoints for the main and demonstration environments. The demo and live database must never share credentials or data.
+
+## Salary settlement logic
+
+The salary service uses a 30-day salary cycle and calculates daily salary from monthly salary. A full absence is one day; a half-day is half an absence equivalent. Chargeable absences are calculated after the staff member's free-absence allowance. Advances, priced goods, and adjustments are included when calculating net payable; pending goods and employment-period effects are tracked separately.
+
+See [salaryService.js](backend/services/salaryService.js) for the implementation. Use only fictional records in public demonstrations. Financial and salary calculations should be verified with representative edge cases before real settlement.
 
 ## Deployment layout
 
