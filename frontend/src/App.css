@@ -736,3 +736,55 @@
 .quick-actions button.quick-action-primary { border-color: #24543c; color: #fff; background: #24543c; box-shadow: 0 3px 9px rgba(36,84,60,.16); }
 .quick-actions button.quick-action-primary:hover { border-color: #326b4b; background: #326b4b; }
 .quick-actions button:focus-visible { outline: 3px solid #a6c9a8; outline-offset: 2px; }
+
+/* Demo access: visually distinct but consistent with the existing workspace. */
+.demo-login-note {
+  display: grid;
+  gap: 8px;
+  margin: -12px 0 20px;
+  padding: 14px 16px;
+  border: 1px solid #ddd8bd;
+  border-radius: 12px;
+  background: #faf8ed;
+  color: #63551d;
+  font-size: 13px;
+}
+.demo-login-note strong { font-size: 14px; }
+.demo-login-note p { margin: 0; line-height: 1.45; }
+.demo-fill-button {
+  justify-self: start;
+  border: 1px solid #b4a66d;
+  border-radius: 8px;
+  background: #fffdf7;
+  padding: 8px 12px;
+  color: #5f5118;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.demo-fill-button:hover { background: #f3ebca; }
+.demo-fill-button:focus-visible, .login-back-button:focus-visible {
+  outline: 2px solid #5d8f68;
+  outline-offset: 3px;
+}
+.login-card input[readonly] { background: #f5f7f3; }
+.demo-workspace-banner {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #e2d5a5;
+  border-radius: 10px;
+  color: #5d4b17;
+  background: #fff7d9;
+}
+.demo-workspace-banner strong { font-size: 13px; }
+.demo-workspace-banner span { font-size: 11px; line-height: 1.4; }
+@media (max-width: 720px) {
+  .demo-workspace-banner {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 8px 0 3px;
+    gap: 5px;
+  }
+}
